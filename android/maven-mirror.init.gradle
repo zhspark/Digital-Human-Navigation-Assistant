@@ -1,0 +1,21 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def centralMirror = uri('https://maven-central.storage-download.googleapis.com/maven2')
+
+def redirectRestrictedRepository = { repository ->
+    if (!(repository instanceof MavenArtifactRepository)) {
+        return
+    }
+
+    def repositoryUrl = repository.url.toString()
+    if (repositoryUrl.contains('repo.maven.apache.org') ||
+        repositoryUrl.contains('repo1.maven.org') ||
+        repositoryUrl.contains('plugins.gradle.org')) {
+        repository.setUrl(centralMirror)
+    }
+}
+
+gradle.beforeProject { project ->
+    project.buildscript.repositories.whenObjectAdded(redirectRestrictedRepository)
+    project.repositories.whenObjectAdded(redirectRestrictedRepository)
+}

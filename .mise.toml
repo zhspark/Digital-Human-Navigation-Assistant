@@ -1,0 +1,12 @@
+[tools]
+node = "24.22.1"
+"npm:pnpm" = "10.34.3"
+java = "21.0.2"
+
+[env]
+ANDROID_HOME = "{{config_root}}/.android-sdk"
+ANDROID_SDK_ROOT = "{{config_root}}/.android-sdk"
+_.path = [
+  "{{config_root}}/.android-sdk/cmdline-tools/latest/bin",
+  "{{config_root}}/.android-sdk/platform-tools",
+]
